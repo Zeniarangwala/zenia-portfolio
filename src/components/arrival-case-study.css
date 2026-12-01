@@ -12,10 +12,9 @@
 .arrival .hero h1 span { display: block; color: var(--accent); }
 .arrival .lede { color: var(--muted); max-width: 52ch; }
 .arrival figure { min-width: 0; }
-.arrival figcaption { color: var(--muted); font-size: calc(.835rem * var(--scale)); margin-top: .55rem; line-height: 1.45; }
+.arrival figcaption { color: var(--muted); font-size: calc(.835rem * var(--scale)); margin-top: .55rem; margin-inline: auto; line-height: 1.45; text-align: center; }
 .arrival .hero-art { grid-area: art; }
 .arrival .hero-art img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.arrival .hero-art figcaption { text-align: right; }
 .arrival .facts { grid-area: facts; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; margin: 0; padding: 1.15rem 0; border-block: 1px solid var(--line); }
 .arrival .facts > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(.85rem,2vw,1.65rem); }
 .arrival .facts dd { margin: .25rem 0 0; font-weight: 750; line-height: 1.4; }
@@ -93,7 +92,6 @@
 @media (max-width: 740px) {
   .arrival .hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "facts" "art"; }
   .arrival .hero h1 { font-size: calc(clamp(2rem,8vw,3.3rem) * var(--scale)); }
-  .arrival .hero-art figcaption { text-align: left; }
   .arrival .facts { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
   .arrival .facts > div { display: grid; grid-template-columns: minmax(0,.37fr) minmax(0,.63fr); gap: .1rem .5rem; padding: .55rem 0; }
   .arrival .facts > div + div { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; }
