@@ -52,6 +52,12 @@
 .pc-figure figcaption b { display: block; color: var(--text); margin-bottom: .12rem; }
 .pc-figure.tight img { max-height: 33rem; object-fit: contain; }
 .pc-inset { max-width: 49rem; margin-inline: auto; }
+.pc-proof > p, .pc-proof .pc-evidence { max-width: 66ch; }
+.pc-proof > p { margin-block: .45rem 1rem; color: var(--muted); }
+.pc-evidence { border-top: 1px solid var(--line); margin-top: 1rem; }
+.pc-evidence summary { min-height: 44px; width: fit-content; padding: .6rem .1rem; color: var(--pc-accent); font-weight: 750; cursor: pointer; }
+.pc-evidence > p { color: var(--muted); margin-block: .2rem .55rem; }
+.pc-evidence .pc-figure { margin-bottom: .65rem; max-width: 31rem; }
 .pc-top-link { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; color: var(--pc-accent); font-weight: 750; margin-top: calc(-1 * clamp(1.25rem,2.8vw,2rem)); }
 @media (max-width: 740px) {
   .pc-hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "facts" "art"; }
