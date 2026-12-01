@@ -1,0 +1,40 @@
+---
+import { hintText, routeNames, trials, welcomeText } from '../scripts/arrival-credit-guide';
+---
+<section class="credit-chat" data-arrival-guide aria-label="Credit guide prototype">
+  <div class="chat-head">
+    <span class="guide-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/></svg>
+    </span>
+    <div><b>Credit guide</b><span>Scenario replay · English</span></div>
+    <button id="credit-reset" class="quiet" type="button" disabled>Reset</button>
+  </div>
+  <div class="chat-body">
+    <label for="credit-scenario">Try a test question</label>
+    <select id="credit-scenario" disabled>
+      <option value="">Choose one of 8 scenarios</option>
+      {trials.map(({ id, question }) => <option value={id}>{id} · {question}</option>)}
+    </select>
+    <div class="transcript" id="credit-transcript" role="status" aria-live="polite" aria-atomic="true">
+      <div class="message"><b>Credit guide</b>{welcomeText}</div>
+    </div>
+    <div class="actions" id="credit-actions"></div>
+    <div class="lesson" id="credit-lesson" hidden></div>
+    <form id="credit-form" novalidate>
+      <label for="credit-question">Question</label>
+      <div class="composer"><input id="credit-question" maxlength="180" autocomplete="off" placeholder="What is a credit score?" aria-describedby="credit-hint" disabled /><button type="submit" disabled>Ask <span aria-hidden="true">↗</span></button></div>
+      <p class="hint" id="credit-hint">{hintText}</p>
+    </form>
+    <noscript><p class="hint">Turn on JavaScript to try the replay. The scenarios and expected paths are listed below.</p></noscript>
+  </div>
+</section>
+<details class="artifact">
+  <summary>View the test questions and expected paths</summary>
+  <ol class="test-list">
+    {trials.map(({ question, route }) => <li>{question} <b>· {routeNames[route]}</b></li>)}
+  </ol>
+</details>
+<script>
+  import { mountGuide } from '../scripts/arrival-credit-guide';
+  document.querySelectorAll<HTMLElement>('[data-arrival-guide]').forEach(mountGuide);
+</script>

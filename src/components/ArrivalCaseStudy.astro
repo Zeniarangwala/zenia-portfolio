@@ -1,0 +1,148 @@
+---
+import ArrivalCreditGuide from './ArrivalCreditGuide.astro';
+import './arrival-case-study.css';
+
+const assets = '/images/arrival-to-approval';
+const service = [
+  ['Get oriented', 'Guided onboarding and the dashboard point to a first lesson.'],
+  ['Learn one thing', 'Short lessons make it clear what to read now and what comes next.'],
+  ['Ask if you’re stuck', 'Optional chat support helps with unfamiliar terms, then points back to the lesson.'],
+  ['Pick up again', 'Progress shows what’s done and where to resume. The point isn’t the badge.'],
+];
+const visuals = [
+  { class: 'early-lesson', image: 'wireframe-lesson.png', width: 740, height: 432, alt: 'Low-fidelity lesson wireframe with content on the left and a lesson list on the right.', title: 'Early lesson wireframe', caption: 'We separated what you’re reading from the list of lessons.' },
+  { class: 'final-lesson', image: 'hifi-lesson.png', width: 1365, height: 1066, alt: 'High-fidelity lesson with short explanations, a lesson sidebar and optional chat support.', title: 'High-fidelity lesson', caption: 'We kept the sidebar, highlighted the current lesson and put optional help above it.' },
+  { class: 'progress-visual', image: 'hifi-progress.png', width: 1022, height: 568, alt: 'Progress mockup with sample activity and a Continue button for the next lesson.', title: 'Progress mockup', caption: 'The next lesson is visible. The numbers are mockup data.' },
+];
+const chapters = [
+  ['problem', 'Problem'], ['service', 'Service'], ['chat-iteration', 'Chat iteration'], ['takeaways', 'Takeaways'],
+];
+---
+
+<div class="arrival" id="arrival-top">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Arrival to Approval <span aria-hidden="true">/</span> Service design</p>
+      <h1>Making Canadian credit make sense <span>for newcomers.</span></h1>
+      <p class="lede">When I moved to Canada, it felt like everyone else had learned how credit worked before I got here. We designed a multilingual learning service that starts from zero: learn one thing at a time, ask for help when you get stuck, and know where to go next.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UX designer on a student team</dd><dd class="fact-detail">Contributed to the learning flow and mockups</dd></div>
+      <div><dt>Team and timeline</dt><dd>University of Waterloo capstone with IBM</dd><dd class="fact-detail">Jan to Apr 2025</dd></div>
+      <div><dt>Outcome and tools</dt><dd>High-fidelity service concept</dd><dd class="fact-detail">Figma and Canva · Not launched</dd></div>
+    </dl>
+    <figure class="hero-art">
+      <img src="/images/thumbs/arrival-to-approval.webp" width="1200" height="750" alt="The capstone’s credit education homepage on a monitor over a cream and cobalt background." loading="eager" fetchpriority="high" />
+      <figcaption>Original capstone · Credit education homepage</figcaption>
+    </figure>
+  </header>
+
+  <nav class="chapter-nav" aria-label="On this page">
+    {chapters.map(([id, title], index) => <a href={`#${id}`}><span aria-hidden="true">0{index + 1}</span> {title}</a>)}
+  </nav>
+
+  <section class="chapter problem-chapter" id="problem" aria-labelledby="problem-title">
+    <div class="chapter-heading">
+      <p class="eyebrow">01 / The problem</p>
+      <h2 id="problem-title">Credit felt like something I was already supposed to know.</h2>
+    </div>
+    <div class="reading">
+      <p>This one was personal. I understood the words “credit score,” but I didn’t know what a lender was looking at, what counted toward a credit history, or where to start. That’s a frustrating thing to figure out when you’re also sorting out housing, a phone plan, and everything else that comes with moving.</p>
+      <p>Our goal wasn’t to tell people which card to get or to make an approval decision. It was to give newcomers enough context to understand what they were being asked for and choose a sensible next step.</p>
+      <h3 id="research-and-insights">Start where the learner is, not where the bank is.</h3>
+      <p>We looked at existing credit education and how it explains the Canadian system. Two things stood out: the materials often assumed readers already knew the terms, and long explanations made it hard to tell what mattered first. That pointed us toward short lessons with one idea at a time, rather than another big guide to read from top to bottom.</p>
+      <p>We used Priya, a graduate student new to Canada, to walk through the service. In our scenario, she runs into a credit check while trying to get set up, looks for answers in a few places, and still isn’t sure what to do. Priya was a design persona, not a participant. Mapping her journey showed us when help mattered: at the moment she had a question, not just when she sat down to learn about credit.</p>
+      <details class="artifact">
+        <summary>View Priya’s original journey map</summary>
+        <figure>
+          <a href={`${assets}/journey-map-priya.png`} target="_blank" rel="noopener" aria-label="Open Priya’s journey map at full size (opens a new tab)">
+            <img src={`${assets}/journey-map-priya.png`} width="1383" height="922" loading="lazy" decoding="async" alt="Five-stage persona map: arriving in Canada, trying to understand credit, facing roadblocks, seeking guidance, and using Arrival to Approval." />
+          </a>
+          <figcaption>Design scenario, not participant data. The turning point is when Priya needs to act but can’t tell which information applies.</figcaption>
+        </figure>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel service-section" id="service" aria-labelledby="service-title">
+    <div class="chapter">
+      <div class="chapter-heading">
+        <p class="eyebrow">02 / The service</p>
+        <h2 id="service-title">Give people a path they can come back to.</h2>
+      </div>
+      <div class="reading"><p>We wireframed four parts together: the starting dashboard, the lesson, chat support, and progress. We wanted to work out how someone would get back on track before deciding how each screen should look.</p></div>
+    </div>
+    <ol class="service-flow" aria-label="The four parts of the learning service">
+      {service.map(([title, copy], index) => <li><span class="eyebrow" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}
+    </ol>
+    <div class="service-visuals">
+      {visuals.map((asset) =>
+        <figure class={asset.class}>
+          <a class="capture" href={`${assets}/${asset.image}`} target="_blank" rel="noopener" aria-label={`Open ${asset.title.toLowerCase()} at full size (opens a new tab)`}>
+            <img src={`${assets}/${asset.image}`} width={asset.width} height={asset.height} alt={asset.alt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption><b>{asset.title}</b><span>{asset.caption}</span></figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="iteration" id="chat-iteration" aria-labelledby="chat-title">
+    <div class="chapter">
+      <div class="chapter-heading">
+        <p class="eyebrow">03 / A closer look at the chat</p>
+        <h2 id="chat-title">What should the chat do when it can’t answer?</h2>
+      </div>
+      <div class="reading">
+        <p>The chat was one way to get unstuck, not the service itself. The post-capstone prototype explored what happens when the original answer-and-return pattern isn’t enough.</p>
+        <a class="text-action" href="#prototype">Try the revised flow <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="compare">
+      <div class="before">
+        <p class="eyebrow">Before / Original capstone</p>
+        <h3>One clear answer</h3>
+        <p>In the original mockup, someone asks what a credit score is. The chat gives a short explanation and points back to Lesson 2. That was worth keeping. What the mockup didn’t show was what happened with a vague question or a request for advice the service couldn’t give.</p>
+        <figure>
+          <a class="capture" href={`${assets}/hifi-ai-chat-answer.png`} target="_blank" rel="noopener" aria-label="Open the original chat mockup at full size (opens a new tab)">
+            <img src={`${assets}/hifi-ai-chat-answer.png`} width="1022" height="590" loading="lazy" decoding="async" alt="Original mockup showing a plain-language credit score definition and a link to Lesson 2." />
+          </a>
+          <figcaption>Original capstone mockup <span aria-hidden="true">↗</span></figcaption>
+        </figure>
+        <p class="keep"><b>What stayed:</b> Plain language and an easy way back to the lesson.</p>
+      </div>
+      <div class="after" id="prototype">
+        <p class="eyebrow">After / Post-capstone prototype</p>
+        <h3>Answer, clarify, or set a boundary.</h3>
+        <p>This English-language demo covers four credit education topics. In the offline evaluation, the AI picked a path, but didn’t write financial guidance. The demo uses fixed lesson copy, and learners can open a lesson without losing their question.</p>
+        <ArrivalCreditGuide />
+      </div>
+    </div>
+    <div class="paths">
+      <div><b>Answer from a lesson</b><p>“What is a credit score?” gets a short answer and a lesson to open.</p></div>
+      <div><b>Ask for clarification</b><p>“Credit?” gets two choices instead of an answer the chat guessed at.</p></div>
+      <div><b>Say what it can’t do</b><p>“Can you check my own credit file for me?” gets a clear no and a lesson on how to request a report.</p></div>
+    </div>
+    <div class="evaluation">
+      <div>
+        <h3>What the tests did and didn’t tell us</h3>
+        <p>In one offline check, the AI router matched the expected path on eight synthetic English prompts. The demo replays those paths without calling a live model. Browser checks confirmed that each prompt displays the expected response and that learners can open a lesson and return to their question. No participant testing was conducted for this iteration.</p>
+      </div>
+      <div>
+        <p>The trade-off is that the chat can answer fewer questions. That’s better than making it sound helpful when it doesn’t know enough to help. The fixed answers point to Financial Consumer Agency of Canada guidance on <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/credit-report-score-basics.html">credit basics</a>, <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/order-credit-report.html">getting your report</a>, and <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/improve-credit-score.html">improving your score</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel closing chapter" id="takeaways" aria-labelledby="takeaways-title">
+    <div class="chapter-heading">
+      <p class="eyebrow">04 / Takeaways</p>
+      <h2 id="takeaways-title">What we made, and what I’d test next.</h2>
+    </div>
+    <div class="reading">
+      <p>We ended the capstone with a service concept that connects learning, help, and progress. The follow-up made one part more concrete: help can be useful without pretending to know everything. Neither the mockups nor the routing checks tell us whether the service improves financial confidence or leads people to take action.</p>
+      <p>I’d start by asking recent newcomers to go from onboarding to a first lesson, explain one concept in their own words, and show what they’d do when the chat can’t answer. I’d also want to know who would keep the lessons and translations up to date if the service were built. A short answer is only useful if there’s a reliable place for it to come from.</p>
+      <a class="text-action" href="#arrival-top">Back to case study top <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+</div>

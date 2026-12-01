@@ -1,0 +1,114 @@
+/* Only the Arrival to Approval content uses these case-study treatments. */
+.arrival { --chapter-space: clamp(2.6rem, 6vw, 5.5rem); overflow-wrap: anywhere; }
+.arrival [hidden] { display: none !important; }
+.arrival :is(h1,h2,h3) { color: var(--text); }
+.arrival h2 { font-size: calc(clamp(1.9rem, 3.8vw, 3.2rem) * var(--scale)); }
+.arrival h3 { font-size: calc(clamp(1rem, 2vw, 1.28rem) * var(--scale)); }
+.arrival .eyebrow, .arrival dt { color: var(--accent-hover); font-size: calc(.73rem * var(--scale)); line-height: 1.45; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.arrival .eyebrow span { margin-inline: .35em; }
+.arrival .hero { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); grid-template-areas: "copy art" "facts facts"; gap: clamp(1.15rem, 3.2vw, 2.8rem) clamp(1.25rem, 4vw, 3.8rem); align-items: center; padding-block: clamp(1.7rem, 5.4vw, 4.65rem) 0; }
+.arrival .hero-copy { grid-area: copy; }
+.arrival .hero h1 { font-size: calc(clamp(2.2rem, 4.12vw, 3.75rem) * var(--scale)); margin: .72rem 0 1.12rem; }
+.arrival .hero h1 span { display: block; color: var(--accent); }
+.arrival .lede { color: var(--muted); max-width: 52ch; }
+.arrival figure { min-width: 0; }
+.arrival figcaption { color: var(--muted); font-size: calc(.835rem * var(--scale)); margin-top: .55rem; line-height: 1.45; }
+.arrival .hero-art { grid-area: art; }
+.arrival .hero-art img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.arrival .hero-art figcaption { text-align: right; }
+.arrival .facts { grid-area: facts; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; margin: 0; padding: 1.15rem 0; border-block: 1px solid var(--line); }
+.arrival .facts > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(.85rem,2vw,1.65rem); }
+.arrival .facts dd { margin: .25rem 0 0; font-weight: 750; line-height: 1.4; }
+.arrival .facts .fact-detail { color: var(--muted); font-size: calc(.86rem * var(--scale)); font-weight: 450; }
+.arrival .chapter-nav { display: flex; flex-wrap: wrap; gap: .1rem clamp(.8rem, 4vw, 2.8rem); border-bottom: 1px solid var(--line); padding: .3rem 0; }
+.arrival .chapter-nav a { display: inline-flex; min-height: 44px; align-items: center; gap: .42rem; color: var(--text); font-size: calc(.88rem * var(--scale)); font-weight: 700; }
+.arrival .chapter-nav span { color: var(--accent-hover); font-size: .79em; }
+.arrival .chapter { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(1.35rem,6.2vw,6.3rem); align-items: start; }
+.arrival .problem-chapter, .arrival .iteration { padding-block: var(--chapter-space); }
+.arrival .chapter-heading .eyebrow { margin-bottom: .72rem; }
+.arrival .chapter-heading h2 { max-width: 16ch; }
+.arrival .reading, .arrival .evaluation { color: var(--muted); }
+.arrival .reading { max-width: 65ch; }
+.arrival .reading p + p { margin-top: 1.07rem; }
+.arrival .reading h3 { margin: 1.55rem 0 .58rem; }
+.arrival .text-action { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; margin-top: .45rem; font-weight: 750; }
+.arrival .artifact { border-block: 1px solid var(--line); margin-top: 1.1rem; padding: .15rem 0; }
+.arrival .artifact summary { cursor: pointer; min-height: 44px; width: fit-content; padding: .5rem .1rem; font-size: calc(.89rem * var(--scale)); color: var(--accent-hover); font-weight: 750; }
+.arrival .artifact figure { margin-block: .6rem .8rem; }
+.arrival .artifact ol { padding-inline-start: 1.6rem; margin-block: .4rem .8rem; }
+.arrival .artifact li { margin-block: .5rem; }
+.arrival .panel { background: var(--tint); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.15rem,4vw,3rem); }
+.arrival .service-flow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.05rem; margin: clamp(1.45rem,3.8vw,2.8rem) 0; list-style: none; padding: 0; }
+.arrival .service-flow li { border-top: 2px solid var(--line); padding-top: .65rem; }
+.arrival .service-flow h3 { margin-top: .37rem; }
+.arrival .service-flow p { color: var(--muted); font-size: calc(.9rem * var(--scale)); margin-top: .4rem; }
+.arrival .service-visuals { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); gap: clamp(1rem,2.75vw,1.9rem); align-items: start; }
+.arrival .final-lesson { grid-column: 2; grid-row: 1 / span 2; }
+.arrival .progress-visual { grid-column: 1; grid-row: 2; }
+.arrival .service-visuals figcaption b { display: block; color: var(--text); margin-bottom: .1rem; }
+.arrival .capture, .arrival .artifact figure a { display: block; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); }
+.arrival :is(.capture,.artifact figure a) img { width: 100%; border-radius: inherit; }
+.arrival :is(.capture,.artifact figure a):hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arrival .compare { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 1.05rem; align-items: start; margin-top: clamp(1.4rem,4vw,2.3rem); }
+.arrival :is(.before,.after) { padding: clamp(1rem,2.6vw,1.85rem); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.arrival .after { border-top: 4px solid var(--accent); background: var(--tint); }
+.arrival .compare h3 { margin: .55rem 0 .7rem; font-size: calc(clamp(1.38rem,2.8vw,1.95rem) * var(--scale)); }
+.arrival .compare :is(.before,.after) > p:not(.eyebrow) { margin: 0 0 1rem; color: var(--muted); }
+.arrival .compare .before .keep { margin: .95rem 0 0; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .92em; }
+.arrival .paths { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(0.9rem,3vw,2.4rem); padding-block: 1rem; margin-top: 1.55rem; border-block: 1px solid var(--line); }
+.arrival .paths p { color: var(--muted); font-size: .91em; margin-top: .25rem; }
+.arrival .evaluation { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(1.15rem,4vw,3.5rem); padding-top: 1.55rem; }
+.arrival .evaluation h3 { margin-bottom: .45rem; }
+.arrival .credit-chat { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.arrival .chat-head { display: flex; align-items: center; gap: .62rem; padding: .6rem .85rem; border-radius: 10px 10px 0 0; background: var(--accent); color: var(--on-accent); }
+.arrival .chat-head div { flex: 1; min-width: 0; }
+.arrival .chat-head div span { display: block; font-size: .79em; }
+.arrival .guide-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 1px solid #d5dbff; border-radius: .4rem; }
+.arrival .chat-body { padding: .8rem; }
+.arrival .chat-body label { display: block; margin-bottom: .2rem; font-size: .88em; font-weight: 750; }
+.arrival .chat-body :is(input, select) { display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--muted); border-radius: .38rem; background: var(--surface); color: var(--text); padding: .28rem .5rem; font: inherit; }
+.arrival .chat-body input[aria-invalid="true"] { border: 2px solid #96392a; }
+.arrival .credit-chat button { cursor: pointer; min-height: 44px; border: 1px solid var(--accent); border-radius: .38rem; background: var(--surface); color: var(--accent-hover); font: inherit; font-size: .9em; font-weight: 750; padding: .45rem .63rem; text-align: left; }
+.arrival .credit-chat button:hover { background: var(--tint); }
+.arrival .credit-chat .quiet { border-color: #d5dbff; color: inherit; background: transparent; }
+.arrival .credit-chat .quiet:hover { background: var(--accent-hover); }
+.arrival .credit-chat .quiet:focus-visible { outline-color: white; }
+.arrival .credit-chat .transcript { margin-block: .85rem .5rem; }
+.arrival .credit-chat .message { padding: .65rem; margin-bottom: .5rem; border: 1px solid var(--line); border-radius: .42rem; background: var(--tint); font-size: .93em; }
+.arrival .credit-chat .message.user { margin-left: .95rem; background: var(--bg); }
+.arrival .credit-chat .message b { display: block; margin-bottom: .13rem; color: var(--accent-hover); font-size: .88em; }
+.arrival .credit-chat .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.arrival .credit-chat .actions:empty { display: none; }
+.arrival .credit-chat .lesson { border: 1px solid var(--line); border-radius: .42rem; margin-bottom: .8rem; padding: .65rem; background: var(--bg); }
+.arrival .credit-chat .lesson a { display: inline-flex; align-items: center; min-height: 44px; margin-right: .55rem; }
+.arrival .credit-chat .lesson p { margin: .32rem 0; }
+.arrival .credit-chat .composer { display: flex; gap: .45rem; }
+.arrival .credit-chat .composer button { background: var(--accent); color: var(--on-accent); }
+.arrival .credit-chat .composer button:hover { background: var(--accent-hover); }
+.arrival .credit-chat .hint { margin-top: .5rem; color: var(--muted); font-size: .80em; }
+.arrival .credit-chat .hint.error { color: #96392a; font-weight: 750; }
+.arrival .test-list { font-size: .87em; }
+.arrival .test-list b { color: var(--muted); font-weight: 600; }
+@media (max-width: 740px) {
+  .arrival .hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "facts" "art"; }
+  .arrival .hero h1 { font-size: calc(clamp(2rem,8vw,3.3rem) * var(--scale)); }
+  .arrival .hero-art figcaption { text-align: left; }
+  .arrival .facts { grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
+  .arrival .facts > div { display: grid; grid-template-columns: minmax(0,.37fr) minmax(0,.63fr); gap: .1rem .5rem; padding: .55rem 0; }
+  .arrival .facts > div + div { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; }
+  .arrival .facts dd { margin: 0; font-size: calc(.88rem * var(--scale)); }
+  .arrival .facts .fact-detail { grid-column: 2; font-size: calc(.78rem * var(--scale)); }
+  .arrival :is(.chapter,.compare,.evaluation,.service-visuals,.paths) { grid-template-columns: minmax(0,1fr); }
+  .arrival :is(.final-lesson,.progress-visual) { grid-area: auto; }
+  .arrival .service-flow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .arrival .paths > div + div { padding-top: .7rem; border-top: 1px solid var(--line); }
+}
+@media (max-width: 400px) {
+  .arrival .chapter-nav { column-gap: .85rem; }
+  .arrival .chapter-nav a { font-size: calc(.79rem * var(--scale)); }
+  .arrival .guide-icon { display: none; }
+}
+@media (max-width: 350px) {
+  .arrival .facts > div, .arrival .service-flow { grid-template-columns: minmax(0,1fr); }
+  .arrival .facts .fact-detail { grid-column: 1; }
+}

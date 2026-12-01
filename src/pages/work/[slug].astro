@@ -29,35 +29,39 @@ const hero = cards[data.slug]?.thumb;
 ---
 <BaseLayout title={`${data.name} — Zenia Rangwala`} description={`${data.title}. ${data.problem}`}>
   <article class="wrap">
-    <header class="case-header">
-      <p class="label">{data.name} · {data.discipline}</p>
-      <h1>{data.title}</h1>
-      <p class="problem">{data.problem}</p>
-    </header>
+    {data.slug === 'arrival-to-approval' ? <Content /> : (
+      <>
+        <header class="case-header">
+          <p class="label">{data.name} · {data.discipline}</p>
+          <h1>{data.title}</h1>
+          <p class="problem">{data.problem}</p>
+        </header>
 
-    {hero && (
-      <img class="case-hero" src={hero} alt={data.coverAlt} width="1200" height="750" loading="eager" />
-    )}
+        {hero && (
+          <img class="case-hero" src={hero} alt={data.coverAlt} width="1200" height="750" loading="eager" />
+        )}
 
-    <dl class="facts">
-      {facts.map(([label, value]) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
+        <dl class="facts">
+          {facts.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section class="tldr" aria-labelledby="tldr-heading">
+          <h2 id="tldr-heading">TL;DR</h2>
+          <ul>
+            {data.tldr.map((point) => <li>{point}</li>)}
+          </ul>
+        </section>
+
+        <div class="case-body">
+          <Content />
         </div>
-      ))}
-    </dl>
-
-    <section class="tldr" aria-labelledby="tldr-heading">
-      <h2 id="tldr-heading">TL;DR</h2>
-      <ul>
-        {data.tldr.map((point) => <li>{point}</li>)}
-      </ul>
-    </section>
-
-    <div class="case-body">
-      <Content />
-    </div>
+      </>
+    )}
 
     <nav class="case-nav" aria-label="More projects">
       {prev ? <a class="btn btn-ghost" href={`/work/${prev.data.slug}/`}><span aria-hidden="true">←</span> Previous: {prev.data.name}</a> : <span />}
