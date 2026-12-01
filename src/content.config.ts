@@ -23,6 +23,14 @@ const projects = defineCollection({
       .object({ src: z.string(), width: z.number(), height: z.number() })
       .optional(),
     coverAlt: z.string(),
+    caseStudy: z.object({
+      accent: z.string(),
+      contribution: z.string(),
+      outcome: z.string(),
+      status: z.string(),
+      caption: z.string(),
+      chapters: z.array(z.object({ id: z.string(), label: z.string() })).min(2),
+    }).optional(),
     // What's still missing for this case study (images, footage, facts).
     assetRequest: z.string(),
   }),
