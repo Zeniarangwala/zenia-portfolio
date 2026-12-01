@@ -19,7 +19,8 @@ interface Card {
 export const cards: Record<string, Card> = {
   greyhound: {
     tags: ['Brand Identity', 'Strategy'],
-    description: 'From an airline-style boarding pass to a print-at-home ticket and a brand built around the ride.',
+    description: 'A rebrand that keeps the dog and the low prices, and turns “the cheap bus” into a road trip people want to take.',
+    alt: 'A print-at-home Atlanta-to-New York ticket beside two Peach to Apple luggage tags on dark blue.',
     thumb: '/images/thumbs/greyhound.webp',
     fit: 'cover',
     hover: { src: '/images/greyhound/final/postcards.webp', fit: 'contain' },
