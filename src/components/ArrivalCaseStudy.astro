@@ -15,7 +15,7 @@ const visuals = [
   { class: 'progress-visual', image: 'hifi-progress.png', width: 1022, height: 568, alt: 'Progress mockup with sample activity and a Continue button for the next lesson.', title: 'Progress mockup', caption: 'The next lesson is visible. The numbers are mockup data.' },
 ];
 const chapters = [
-  ['problem', 'Brief'], ['service', 'Wireframe to final'], ['chat-iteration', 'Chat iteration'], ['takeaways', 'Result and limits'],
+  ['problem', 'Brief and research'], ['service', 'Wireframe to final'], ['chat-iteration', 'Chat iteration'], ['takeaways', 'Result and limits'],
 ];
 ---
 
@@ -43,14 +43,14 @@ const chapters = [
 
   <section class="chapter problem-chapter" id="problem" aria-labelledby="problem-title">
     <div class="chapter-heading">
-      <p class="eyebrow">01 / The problem</p>
+      <p class="eyebrow">01 / The problem and research</p>
       <h2 id="problem-title">Credit felt like something I was already supposed to know.</h2>
     </div>
     <div class="reading">
       <p>This one was personal. I understood the words “credit score,” but I didn’t know what a lender was looking at, what counted toward a credit history, or where to start. That’s a frustrating thing to figure out when you’re also sorting out housing, a phone plan, and everything else that comes with moving.</p>
       <p><b>The service goal:</b> give newcomers enough context to understand what they’re being asked for and choose a sensible next step. For a capstone, that meant designing a learning path, not recommending a card or making an approval decision. We assumed someone might arrive at the service with a specific question and no knowledge of the Canadian system.</p>
       <h3 id="research-and-insights">Start where the learner is, not where the bank is.</h3>
-      <p>We looked at existing credit education and how it explains the Canadian system. Two things stood out: the materials often assumed readers already knew the terms, and long explanations made it hard to tell what mattered first. That pointed us toward short lessons with one idea at a time, rather than another big guide to read from top to bottom.</p>
+      <p><b>What we reviewed:</b> existing credit education materials, including explainers that put score ranges and scoring factors into one graphic. We saw how much a reader had to sort through before they could tell what mattered. That content review shaped the lesson format: explain one idea at a time and put unfamiliar terms in context.</p>
       <p>We used Priya, a graduate student new to Canada, to walk through the service. In our scenario, she runs into a credit check while trying to get set up, looks for answers in a few places, and still isn’t sure what to do. Priya was a design persona, not a participant. Mapping her journey showed us when help mattered: at the moment she had a question, not just when she sat down to learn about credit.</p>
       <details class="artifact">
         <summary>View Priya’s original journey map</summary>
@@ -123,10 +123,11 @@ const chapters = [
       <div><b>Ask for clarification</b><p>“Credit?” gets two choices instead of an answer the chat guessed at.</p></div>
       <div><b>Say what it can’t do</b><p>“Can you check my own credit file for me?” gets a clear no and a lesson on how to request a report.</p></div>
     </div>
-    <div class="evaluation">
+    <div class="evaluation" id="prototype-checks">
       <div>
         <h3>What the tests did and didn’t tell us</h3>
-        <p>In one offline check, the AI router matched the expected path on eight synthetic English prompts. The demo replays those paths without calling a live model. Browser checks confirmed that each prompt displays the expected response and that learners can open a lesson and return to their question. No participant testing was conducted for this iteration.</p>
+        <p><b>Offline routing check:</b> the AI router matched the expected path on eight synthetic English prompts. The demo replays those paths without calling a live model.</p>
+        <p><b>Browser and keyboard checks:</b> the replay shows the expected responses, opens a lesson, and returns focus to “Open the lesson” when you go back. Reset takes focus back to the scenario picker. These are interaction checks, not participant tests or a measure of how much someone learned.</p>
       </div>
       <div>
         <p>The trade-off is that the chat can answer fewer questions. That’s better than making it sound helpful when it doesn’t know enough to help. The fixed answers point to Financial Consumer Agency of Canada guidance on <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/credit-report-score-basics.html">credit basics</a>, <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/order-credit-report.html">getting your report</a>, and <a href="https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/improve-credit-score.html">improving your score</a>.</p>

@@ -37,7 +37,7 @@ import CaseImage from '../../components/CaseImage.astro';
 <CaseChapter id="brief" label="01 / The brief" title="Getting started is part of the task.">
   <div class="pc-reading">
     <p>A task app has to earn the second visit. If opening it means sorting through categories, dates, and reminders before you can begin, the list becomes another thing to manage. My product goal was to help someone get to a task without first having to organize the whole day.</p>
-    <p>I designed for people who can find dense screens hard to use, including people with ADHD or dyslexia. I started with secondary research on cognitive load and decision fatigue, not interviews. My working assumption was that one clear first action and information in predictable places would help someone get oriented.</p>
+    <p>I designed for people who can find dense screens hard to use, including people with ADHD or dyslexia. From secondary research on cognitive load and decision fatigue, I took two ideas to try: show less at once and put repeated information in the same place. That led to one focus task on the home screen and a progress indicator in the same spot on every sign-up screen. These were design hypotheses, not findings from interviews.</p>
     <p><strong>Scope I set:</strong> work on the task overview and account setup, with reusable type, buttons, and feedback. I didn’t build a task engine or treat this as an accessibility audit.</p>
   </div>
 </CaseChapter>
@@ -68,15 +68,23 @@ import CaseImage from '../../components/CaseImage.astro';
       </div>
     </div>
   </div>
-  <div class="pc-full pc-grid two">
-    <CaseImage src="/images/clearspace/input-email-error.png" width={706} height={278} label="Error state" alt="The Email address field contains jordan@. A warning icon and message say Please include a full email address." caption="Keep the label and the input in view. Say what’s missing instead of relying on a red border." />
-    <CaseImage src="/images/clearspace/input-display-name.png" width={706} height={227} label="Focused field" alt="Display name stays above the field while Jordan Lee is typed in it." caption="A label that doesn’t disappear when you start typing." />
+  <div class="pc-full pc-proof" id="accessibility-decisions">
+    <h3>Accessibility: make it clear what to fix</h3>
+    <p>The original form already had labels and red error text. I kept the labels visible during entry and changed “Invalid email” to “Please include a full email address.” A warning icon and a specific instruction carry the meaning even without the red border.</p>
+    <div class="pc-grid two">
+      <CaseImage src="/images/clearspace/input-email-error.png" width={706} height={278} label="Error state" alt="The Email address field contains jordan@ with a warning icon and a message below it." caption="“Please include a full email address.” The entered text stays in view so you can see what to fix." />
+      <CaseImage src="/images/clearspace/input-display-name.png" width={706} height={227} label="Focused field" alt="Display name stays above the field while Jordan Lee is typed in it." caption="The label and helper text still explain the field while you type." />
+    </div>
+    <details class="pc-evidence">
+      <summary>What the contrast check covered</summary>
+      <p>A follow-up check of the specified palette gave <strong>12.74:1</strong> for navy text (#1A2B3C) on the pale background (#EDF1F7), and <strong>5.20:1</strong> for white text (#FFFFFF) on the blue action color (#0074A5). Both pairs exceed the <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">W3C’s 4.5:1 minimum for standard text</a>. That checks two color pairs, not every state or the accessibility of a built form.</p>
+    </details>
   </div>
 </CaseChapter>
 
 <CaseChapter id="next" label="04 / Result and limits" title="I’d test what happens when you get interrupted." tone="panel">
   <div class="pc-reading">
     <p>The final concept connects a focused home screen, a guided sign-up, and a set of reusable components. The screens show the differences in hierarchy and guidance. They don’t tell me whether people sign up faster or find the app less tiring.</p>
-    <p>I’d ask people who find dense task apps hard to use to add a task, leave halfway through, come back, and reschedule it. For sign-up, I’d compare the single form with the three-step version and watch whether people know where they are and can recover from an invalid email without help.</p>
+    <p>I’d ask people who find dense task apps hard to use to add a task, leave halfway through, come back, and reschedule it. For sign-up, I’d compare the single form with the three-step version and watch whether people know where they are and can recover from an invalid email without help. On a working build, I’d also check that the step changes and errors are announced and that keyboard focus moves where people expect.</p>
   </div>
 </CaseChapter>
