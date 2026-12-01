@@ -42,20 +42,20 @@ import CaseImage from '../../components/CaseImage.astro';
   </div>
 </CaseChapter>
 
-<CaseChapter id="task-home" label="02 / The starting point" title="The whole list didn’t need to go first." tone="panel">
+<CaseChapter id="task-home" label="02 / Task home" title="The whole list didn’t need to go first." tone="panel">
   <div class="pc-reading">
-    <p>The starting screen gives dates, filters, and a long list equal space. I kept an overview but moved most of it down: one focus task gets the first action, with a short list underneath. The trade-off is that someone who wants to scan everything sees less up front. I still needed a way to make that wider view easy to find.</p>
-    <p>I chose Atkinson Hyperlegible for body text and Plus Jakarta Sans for headings. On the home screen, an orange Start button calls out the focus task. In sign-up, a filled blue button marks the next step and Back is outlined. The colors differ, but each screen gives one action more weight.</p>
+    <p>The starting screen gives dates, filters, and a long list equal space. I kept an overview but moved most of it down: one focus task gets the first action, with a short list underneath. The trade-off is that someone who wants to scan everything sees less up front. That part is still open: the full list has to be easy to reach, and I haven’t designed that yet.</p>
+    <p>I chose Atkinson Hyperlegible for body text and Plus Jakarta Sans for headings. An orange Start button calls out the focus task, so the screen gives one action more weight than everything else on it.</p>
   </div>
   <div class="pc-full pc-inset">
     <CaseImage src="/images/clearspace/before-after.png" width={1041} height={839} label="Before and after · Task home" alt="The starting task list has multiple filters and rows. Clearspace opens with a greeting, a focus-task card, and a short list underneath." caption="The original screen starts with the list. Clearspace starts with a task and keeps the rest in view below it." />
   </div>
 </CaseChapter>
 
-<CaseChapter id="sign-up" label="03 / The sign-up redesign" title="From one long form to three questions.">
+<CaseChapter id="sign-up" label="03 / Sign-up" title="From one long form to three questions.">
   <div class="pc-reading">
-    <p>The original form put name, email, password, and extra fields on one screen. “Invalid email” told you what was wrong but not how to fix it. I kept the core account needs and gave them a step each: name, contact, and security. The prototype leaves date of birth, phone, referral, and consent out; what the service actually needs to collect and when would have to be resolved before launch.</p>
-    <p><strong>What changed:</strong> the new version takes more taps, but asks you to look at less at once. Step labels show what’s left, Back lets you revisit earlier steps, and the password step shows feedback before account creation.</p>
+    <p>Sign-up had the same problem as the task list: everything at once. The original form put name, email, password, and extra fields on one screen. “Invalid email” told you what was wrong but not how to fix it. I kept the core account needs and gave them a step each: name, contact, and security. The prototype leaves date of birth, phone, referral, and consent out; what the service actually needs to collect and when would have to be resolved before launch.</p>
+    <p><strong>What changed:</strong> the new version takes more taps, but asks you to look at less at once. Step labels show what’s left, Back lets you revisit earlier steps, and the password step shows feedback before account creation. It follows the same rule as the home screen: a filled blue button marks the next step and Back is outlined, so one action always carries the most weight.</p>
   </div>
   <div class="pc-full pc-grid sign-up">
     <CaseImage src="/images/clearspace/form-before.png" width={672} height={1110} label="Before · One screen" alt="A single Create Account screen with name, email, password, date of birth, phone, referral and consent, followed by Submit." caption="The whole form is visible, but so is every decision." />
