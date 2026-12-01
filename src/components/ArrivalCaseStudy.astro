@@ -15,7 +15,7 @@ const visuals = [
   { class: 'progress-visual', image: 'hifi-progress.png', width: 1022, height: 568, alt: 'Progress mockup with sample activity and a Continue button for the next lesson.', title: 'Progress mockup', caption: 'The next lesson is visible. The numbers are mockup data.' },
 ];
 const chapters = [
-  ['problem', 'Problem'], ['service', 'Service'], ['chat-iteration', 'Chat iteration'], ['takeaways', 'Takeaways'],
+  ['problem', 'Brief'], ['service', 'Wireframe to final'], ['chat-iteration', 'Chat iteration'], ['takeaways', 'Result and limits'],
 ];
 ---
 
@@ -48,7 +48,7 @@ const chapters = [
     </div>
     <div class="reading">
       <p>This one was personal. I understood the words “credit score,” but I didn’t know what a lender was looking at, what counted toward a credit history, or where to start. That’s a frustrating thing to figure out when you’re also sorting out housing, a phone plan, and everything else that comes with moving.</p>
-      <p>Our goal wasn’t to tell people which card to get or to make an approval decision. It was to give newcomers enough context to understand what they were being asked for and choose a sensible next step.</p>
+      <p><b>The service goal:</b> give newcomers enough context to understand what they’re being asked for and choose a sensible next step. For a capstone, that meant designing a learning path, not recommending a card or making an approval decision. We assumed someone might arrive at the service with a specific question and no knowledge of the Canadian system.</p>
       <h3 id="research-and-insights">Start where the learner is, not where the bank is.</h3>
       <p>We looked at existing credit education and how it explains the Canadian system. Two things stood out: the materials often assumed readers already knew the terms, and long explanations made it hard to tell what mattered first. That pointed us toward short lessons with one idea at a time, rather than another big guide to read from top to bottom.</p>
       <p>We used Priya, a graduate student new to Canada, to walk through the service. In our scenario, she runs into a credit check while trying to get set up, looks for answers in a few places, and still isn’t sure what to do. Priya was a design persona, not a participant. Mapping her journey showed us when help mattered: at the moment she had a question, not just when she sat down to learn about credit.</p>
@@ -70,7 +70,7 @@ const chapters = [
         <p class="eyebrow">02 / The service</p>
         <h2 id="service-title">Give people a path they can come back to.</h2>
       </div>
-      <div class="reading"><p>We wireframed four parts together: the starting dashboard, the lesson, chat support, and progress. We wanted to work out how someone would get back on track before deciding how each screen should look.</p></div>
+      <div class="reading"><p>We wireframed the dashboard, lesson, chat support, and progress together. In the early lesson, the sidebar separated reading from navigation. In the final design, we highlighted the current lesson and put optional help above the lesson list. Someone could stop to ask what a term meant without having to leave the lesson or start over.</p></div>
     </div>
     <ol class="service-flow" aria-label="The four parts of the learning service">
       {service.map(([title, copy], index) => <li><span class="eyebrow" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}

@@ -2,140 +2,74 @@
 slug: noise
 order: 4
 name: Noise
-title: A typographic editorial on digital distraction and overstimulation
-discipline: Typographic editorial
-problem: "Notifications, pop-ups, ads and endless scrolling are always competing for attention. What does that feel like if you put it on paper?"
+title: "I am trying to read."
+discipline: Graphic design · Typographic editorial
+problem: "I started taking screenshots each time something interrupted me on my phone. Then I put those interruptions on a page and asked what happens when type won’t leave you alone."
 role: "Visual designer"
-team: "Solo project"
+team: "Independent editorial project"
 tools: "Figma, Photoshop, Canva, Illustrator"
 timeline: "December 2025–April 2026"
 tldr:
-  - "A typographic editorial that puts the feeling of digital distraction and overstimulation on paper."
-  - "I pushed three things screens say to us (“Still online?”, “You are not the product.”, “Read this now.”) from plain type to something louder."
-  - "Bold type, repetition and crowded layouts make it feel anxious, while hierarchy, spacing and pacing keep it readable."
+  - "A typographic editorial about trying to read while everything wants an answer."
+  - "A line of text becomes a layered poster, then a device inside the editorial."
+  - "The final spreads alternate between readable text and deliberate interruption."
 cover:
-  src: /images/noise/visual-direction.png
-  width: 858
-  height: 945
-coverAlt: "Three Noise posters on black: “Still online?” repeated down the page, “You are not the product.” and “Read this now. Now.”"
-assetRequest: "Photos or spreads of the final editorial, its format and page count, the trade-offs between iterations, and any critique."
+  src: /images/noise/editorial-interruption.jpg
+  width: 2000
+  height: 1333
+coverAlt: "An open editorial spread titled I am trying to read. A legible column on the left becomes obscured by notification-like labels on the right."
+caseStudy:
+  accent: "trying to read."
+  contribution: "Concept, type experiments, and spread design"
+  outcome: "Designed editorial spreads"
+  status: "Independent concept, not a commissioned publication"
+  caption: "Final editorial · The same text with and without interruptions"
+  chapters:
+    - { id: brief, label: "Brief" }
+    - { id: type-experiments, label: "Type experiments" }
+    - { id: final-spreads, label: "Final spreads" }
+    - { id: next, label: "Result and limits" }
+assetRequest: "Future evidence: physical proof and a reader pacing check."
 ---
-import Figure from '../../components/Figure.astro';
-import Gallery from '../../components/Gallery.astro';
-import Swatches from '../../components/Swatches.astro';
+import CaseChapter from '../../components/CaseChapter.astro';
+import CaseImage from '../../components/CaseImage.astro';
 
-## The problem
+<CaseChapter id="brief" label="01 / The brief" title="Make an interruption felt, not just described.">
+  <div class="pc-reading">
+    <p>I kept getting pulled away from what I was reading by a badge, a banner, or a box asking me to do something. I used my own screenshots to collect the wording and visual shapes: a tiny red count, a confirmation button, the prompt that asks if you’re still watching. They were material for the editorial, not research about anyone else’s habits.</p>
+    <p><strong>Constraints I set:</strong> work in a print format, make type do most of the work, and give the reader a real passage to follow. I assumed the interruptions would feel more intrusive if there was already something worth reading underneath them. If every page was crowded from the start, there’d be nothing to interrupt.</p>
+  </div>
+</CaseChapter>
 
-Noise started when I noticed I couldn't read anything online without being interrupted. Notifications, short videos, unread messages, pop-ups and ads all compete for the same attention, and after a while it's draining.
+<CaseChapter id="type-experiments" label="02 / Type experiments" title="“Read this now.” Once wasn’t enough." tone="panel">
+  <div class="pc-reading">
+    <p>The first version was just the words stacked in the middle of the page. They sounded urgent but sat quietly. I layered and cropped copies until they competed for the same space. Then I brought the phrase back into focus and let a second “Now.” echo behind it. I could keep the pushiness without making the first words hard to read.</p>
+    <p>I carried that split into the editorial. Archivo Black interrupts; Bodoni Moda gives you something to settle into. The typefaces aren’t two moods on a style board. They’re two voices competing for the same page.</p>
+  </div>
+  <div class="pc-full pc-grid three">
+    <CaseImage src="/images/noise/read-this-now-type.png" width={540} height={540} label="01 · Plain type" alt="The words Read this now, set in black and stacked in the center of the image." caption="The words were urgent. The layout wasn’t." />
+    <CaseImage src="/images/noise/read-this-now-layered.png" width={810} height={810} label="02 · Layers compete" alt="Red, blue, and black copies of Read this now overlap and run off the edges." caption="The pressure came through, but the words fought for the same space." />
+    <CaseImage src="/images/noise/read-this-now-dark.png" width={810} height={810} label="03 · Line and echo" alt="White and red Read this now type with a blurred second Now below it." caption="One line to read, and a second one that won’t let it go." />
+  </div>
+</CaseChapter>
 
-Most apps are built to keep you on them as long as possible. In the moment it's fun, but afterwards you're tired and not sure why.
+<CaseChapter id="final-spreads" label="03 / Final editorial" title="The poster became something that could get in your way.">
+  <div class="pc-reading">
+    <p>In the final spread, the left page gives you a paragraph you can follow. On the right, the same text drops back and phrases like “One more refresh” pull your eye away. The interruption works differently from the poster: you’re already midway through a thought when something else asks to be read.</p>
+    <p>I pushed density further on the pop-up page. Then I pulled it back for the late-night spread: a large “5:00” and a small log do the work without another wall of alerts. The quiet page makes the loud one feel louder.</p>
+  </div>
+  <div class="pc-full pc-inset">
+    <CaseImage src="/images/noise/editorial-interruption.jpg" width={2000} height={1333} label="Final spread · I am trying to read" alt="A readable column on the left, while badges and short demands obscure the same paragraph on the right." caption="A readable first page gives the interruptions something to take away." />
+  </div>
+  <div class="pc-full pc-grid split">
+    <CaseImage src="/images/noise/editorial-late-night-screen-time.jpg" width={2000} height={1333} label="Final spread · 5:00 AM" alt="A dark spread with a large 5:00 AM and a small overnight log ending with still here." caption="A quiet spread after the interruptions. The hour is the loudest thing on it." />
+    <CaseImage src="/images/noise/editorial-pop-up-interruptions.jpg" width={1400} height={1842} label="Final page · Pop-ups" alt="Article text is partly buried beneath banners, permission-like prompts, subscriptions, and offers." caption="The most crowded page pushes reading into the background on purpose." />
+  </div>
+</CaseChapter>
 
-I didn't want to design another app about it. I wanted to make the feeling itself, in print, with type, repetition, contrast, crowded layouts and pacing.
-
-## Research: collecting interruptions
-
-I didn't realise how often I get interrupted until I started screenshotting every time it happened. Those screenshots became my research, and my source material: the phrases, the badges and the pop-ups all made it into the editorial.
-
-<Gallery>
-  <Figure src="/images/noise/screen-time.png" width={448} height={972} alt="A phone Screen Time summary showing last week's average of 6 hours 15 minutes, with Instagram, Messages and TikTok as most used." caption="Seeing the screen time report was kind of uncomfortable." />
-  <Figure src="/images/noise/notification-center.png" width={480} height={997} alt="A phone lock screen stacked with notifications, including an emergency alert." caption="Everything online starts feeling equally urgent." />
-  <Figure src="/images/noise/location-prompt.jpg" width={480} height={819} alt="A phone home screen with a pop-up asking “Allow widgets from Google Maps to use your location?” with Don't Allow and Allow buttons." />
-  <Figure src="/images/noise/unread-badges.png" width={581} height={173} alt="App icons for Messages, FaceTime, Phone and Spotify, with red unread badges showing 175 and 18." caption="Unread counts feel stressful before you even open anything." />
-  <Figure src="/images/noise/low-battery.png" width={493} height={283} alt="A “Low Battery, 10% battery remaining” alert with Low Power Mode and Close buttons." caption="Even low battery warnings feel stressful." />
-  <Figure src="/images/noise/still-watching.png" width={497} height={250} alt="A streaming prompt: “Are you still watching “The Office (U.S.)”?” with Continue watching and Back buttons." caption="I kept thinking about how weird it feels when a screen checks if you're still there." />
-  <Figure src="/images/noise/nyt-cookie-popup.png" width={1152} height={347} alt="A news article page with a sign-in popup and a cookie banner covering part of it." caption="Websites constantly ask you to click, close, accept or respond to something." />
-  <Figure src="/images/noise/shein-popup.png" width={845} height={459} alt="A shopping site with a discount coupon popup covering the products." />
-</Gallery>
-
-## Iteration: three phrases, pushed further each time
-
-I picked three things screens say to us and pushed each one from plain type to something louder. In every case, plain type alone was too quiet. The feeling only came through once I added repetition, layering, colour or real numbers.
-
-### “Still online?”
-
-<Gallery>
-  <Figure src="/images/noise/still-online-single.png" width={684} height={810} alt="“still online?” in dark italic serif on black, barely visible." caption="Single." />
-  <Figure src="/images/noise/still-online-styles.png" width={684} height={456} alt="“still online?” repeated in different typefaces and weights, with one line in bold red capitals." caption="Trying different styles." />
-  <Figure src="/images/noise/still-online-repeat.png" width={591} height={596} alt="“STILL ONLINE?” repeated down the page in heavy type, fading from black to grey, with one line in red." caption="Repetition." />
-</Gallery>
-
-### “You are not the product.”
-
-<Gallery>
-  <Figure src="/images/noise/not-the-product-type.png" width={540} height={540} alt="“you are not the product.” in dark grey on black, barely visible." caption="Type only." />
-  <Figure src="/images/noise/not-the-product-prices.png" width={810} height={810} alt="“You are not the product.” on black with “not the” struck through in red, surrounded by dollar amounts." caption="Adding prices." />
-  <Figure src="/images/noise/not-the-product-poster.png" width={810} height={810} alt="Poster on cream: “You are not the product.” in heavy black type with “product.” in red, above a “Cost per second of attention” list for Instagram, TikTok, X and YouTube." caption="Poster with a cost-per-second-of-attention list." />
-</Gallery>
-
-### “Read this now.”
-
-<Gallery>
-  <Figure src="/images/noise/read-this-now-type.png" width={540} height={540} alt="“Read this now.” in dark grey on black, barely visible." caption="Type only." />
-  <Figure src="/images/noise/read-this-now-layered.png" width={810} height={810} alt="“Read this now” layered over itself in black, blue and red, cropped off the edges." caption="Layered." />
-  <Figure src="/images/noise/read-this-now-dark.png" width={810} height={810} alt="“Read this now. Now.” in heavy white and red type on black, with a blurred echo." caption="Dark, with a blurred echo." />
-</Gallery>
-
-## Design decisions
-
-The editorial switches between quiet reading and loud interruption, the way a screen pulls you back and forth without you noticing.
-
-Two typefaces do that job. Archivo Black is the interruption: heavy, urgent, repeated. Bodoni Moda is the slow reading voice. Some pages are meant to be uncomfortable, but hierarchy and spacing still tell you where to look first, so you can always find your way through.
-
-<Swatches
-  label="Noise palette"
-  colours={[
-    { name: 'White', hex: '#FFFFFF' },
-    { name: 'Ink', hex: '#0A0A0A' },
-    { name: 'Red', hex: '#FF3B16' },
-    { name: 'Lime', hex: '#D4FF3A' },
-    { name: 'Indigo', hex: '#1C1066' },
-    { name: 'Magenta', hex: '#FF2BD6' },
-    { name: 'Amber', hex: '#FFB700' },
-    { name: 'Grey', hex: '#8B8B8B' },
-  ]}
-/>
-
-<Figure
-  src="/images/noise/visual-direction.png"
-  width={858}
-  height={945}
-  alt="Visual direction board on black: the words “Noise. Stop scrolling.” in heavy type with “ing.” in red, above a palette of white, ink, red, lime, indigo, magenta, amber and grey, and two type samples."
-  caption="The visual direction board: type, palette and tone."
-/>
-
-## Final editorial
-
-The posters became spreads, where the interruptions get in the way of something you're trying to read. You feel the problem instead of being told about it.
-
-<Figure
-  src="/images/noise/editorial-interruption.jpg"
-  width={1000}
-  height={667}
-  alt="Spread titled “I am trying to read.” The left page is a paragraph about sitting down to read and getting pulled back to the phone, with one line struck through in red. On the right, the same text fades under sticker-like interruptions: “3 new messages”, “Open app.”, “Are you still there?”, “Breaking.”, “One more thing.”, “You opened it again.”, “You checked without thinking.”, “One more refresh.” and “Don't leave.”"
-  caption="Interruption."
-/>
-
-<Gallery>
-  <Figure
-    src="/images/noise/editorial-pop-up-interruptions.jpg"
-    width={700}
-    height={921}
-    alt="A page of article text buried under pop-ups: a cookie banner, “Rate us?”, “You missed 12 things.”, “Subscribe.”, a large “Are you still watching?” dialog, “Open the app.”, “Spin to win.”, “Limited time.”, a “Don't leave yet” email offer, a Netflix notification and an “Open” app banner."
-    caption="Pop-up interruptions."
-  />
-  <Figure
-    src="/images/noise/editorial-late-night-screen-time.jpg"
-    width={1000}
-    height={667}
-    alt="A black spread with a large “5:00 AM.” in serif type and “the feed doesn't sleep. neither do you.” On the right, a log of times and apps from 1:14 Instagram through TikTok and X to “5:00, still here” in red."
-    caption="Late night screen time."
-  />
-</Gallery>
-
-## Takeaways
-
-- **Research can be the material.** My own screenshots gave me the words, the colours and the rhythm of the piece.
-- **Type can carry a feeling on its own.** Repetition, weight and crowding made the pages feel anxious without a single illustration.
-- **Uncomfortable still has to be readable.** Hierarchy and pacing are what keep the loud pages from turning into actual noise.
-
-**Next, I'd** test the spreads with readers to find where discomfort tips into people giving up, and pace the quiet pages around that.
+<CaseChapter id="next" label="04 / Result and limits" title="How much noise is too much?" tone="panel">
+  <div class="pc-reading">
+    <p>I ended with a set of spreads that use the same few devices at different volumes. I can show where I intended the reader to slow down or lose their place; I can’t say where readers actually did. I haven’t tested the sequence with readers.</p>
+    <p>I’d make a physical proof and ask a few people to turn through it. I’d watch where they stop reading and see if they can pick the thread back up on the next quiet page. That would tell me where to pull back without losing the point of the piece.</p>
+  </div>
+</CaseChapter>

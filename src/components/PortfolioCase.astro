@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import './portfolio-case.css';
+
+interface Props {
+  data: CollectionEntry<'projects'>['data'];
+  hero?: string;
+}
+const { data, hero } = Astro.props;
+const study = data.caseStudy!;
+const baseTitle = data.title.endsWith(study.accent)
+  ? data.title.slice(0, -study.accent.length).trimEnd()
+  : data.title;
+const cover = data.cover ?? (hero ? { src: hero, width: 1200, height: 750 } : null);
+---
+
+<div class="portfolio-case" data-project={data.slug} id="case-top">
+  <header class="pc-hero">
+    <div class="pc-hero-copy">
+      <p class="pc-kicker">{data.name} <span aria-hidden="true">/</span> {data.discipline}</p>
+      <h1>{baseTitle}{data.title !== baseTitle && <> <span>{study.accent}</span></>}</h1>
+      <p class="pc-lede">{data.problem}</p>
+    </div>
+    <dl class="pc-facts">
+      <div><dt>My role</dt><dd>{data.role}</dd><dd class="pc-note">{study.contribution}</dd></div>
+      <div><dt>Scope and timeline</dt><dd>{data.team}</dd><dd class="pc-note">{data.timeline} · {data.tools}</dd></div>
+      <div><dt>Outcome</dt><dd>{study.outcome}</dd><dd class="pc-note">{study.status}</dd></div>
+    </dl>
+    {cover && (
+      <figure class="pc-cover">
+        <img src={cover.src} width={cover.width} height={cover.height} alt={data.coverAlt} loading="eager" fetchpriority="high" />
+        <figcaption>{study.caption}</figcaption>
+      </figure>
+    )}
+  </header>
+  <nav class="pc-nav" aria-label="On this page">
+    {study.chapters.map(({ id, label }, index) => <a href={`#${id}`}><span aria-hidden="true">0{index + 1}</span> {label}</a>)}
+  </nav>
+  <slot />
+  <a class="pc-top-link" href="#case-top">Back to case study top <span aria-hidden="true">↑</span></a>
+</div>

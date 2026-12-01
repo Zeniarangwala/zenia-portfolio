@@ -1,0 +1,11 @@
+---
+interface Props { id: string; label: string; title: string; tone?: 'panel' | 'plain' }
+const { id, label, title, tone = 'plain' } = Astro.props;
+---
+<section class:list={['pc-chapter', { 'pc-panel': tone === 'panel' }]} id={id} aria-labelledby={`${id}-title`}>
+  <header class="pc-heading">
+    <p class="pc-kicker">{label}</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+  </header>
+  <slot />
+</section>

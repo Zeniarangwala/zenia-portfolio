@@ -17,7 +17,7 @@ const card = cards[data.slug];
         class="card-img"
         data-fit={card.fit}
         src={card.thumb}
-        alt={data.coverAlt}
+        alt={card.alt ?? data.coverAlt}
         width="1200"
         height="750"
         loading={eager ? 'eager' : 'lazy'}
@@ -55,6 +55,6 @@ const card = cards[data.slug];
         {card.tags.map((tag) => <li>{tag}</li>)}
       </ul>
     )}
-    <p class="card-desc">{data.title}</p>
+    <p class="card-desc">{card?.description ?? data.title}</p>
   </div>
 </li>

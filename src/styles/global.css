@@ -1139,6 +1139,12 @@ html[data-contrast='high'] .specimen {
   flex-wrap: wrap;
   margin-top: 5rem;
 }
+.case-nav .btn {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 /* Belt and braces: nothing moves when reduced motion is on. */
 @media (prefers-reduced-motion: reduce) {

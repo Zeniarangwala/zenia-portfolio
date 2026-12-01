@@ -1,219 +1,82 @@
 ---
 slug: clearspace
-order: 2
+order: 3
 name: Clearspace
-title: Designing a task app for brains that get overwhelmed
-discipline: UX and UI design
-problem: "When an interface is cluttered or hard to follow, even a simple task can start to feel like too much. What would a task app look like if it was designed for brains that get overwhelmed?"
-role: "UX designer, UX researcher"
-team: "Solo project"
+title: "A task app that starts with one thing."
+discipline: Product design · UX/UI
+problem: "I know the feeling of opening a task list and closing it again. I designed Clearspace around a smaller question: what’s the one thing I can do next?"
+role: "UX designer and researcher"
+team: "Independent concept"
 tools: "Figma"
 timeline: "September–November 2025"
 tldr:
-  - "A task app concept for people with ADHD, dyslexia or cognitive overload, for whom cluttered screens turn simple tasks into stress."
-  - "Four principles (keep it simple, add structure, make it easy to read, guide attention) shaped the type, colour and components."
-  - "I put it to work by turning a standard sign-up form into three short, guided steps with clear labels and errors that don't rely on red."
+  - "A task app concept for people who find dense screens hard to use."
+  - "One focus task replaces an everything-at-once dashboard."
+  - "The same design system turns a long sign-up into three short steps."
 cover:
-  src: /images/clearspace/before-after.png
-  width: 1041
-  height: 839
-coverAlt: "Two Clearspace phone screens on a pale lavender background: a busy task list, and a calm screen that says “Good morning, Jordan.” with one focus task."
-assetRequest: "Real alternative directions with trade-offs, and any testing or critique. Higher-resolution exports would help some small spec images."
+  src: /images/thumbs/clearspace.webp
+  width: 1200
+  height: 750
+coverAlt: "Two phones: a dense task list on the left and Clearspace’s one-task home screen on the right."
+caseStudy:
+  accent: "with one thing."
+  contribution: "Secondary research, mobile flows, and interface components"
+  outcome: "High-fidelity mobile concept"
+  status: "Design exploration, not a released app"
+  caption: "Starting point and redesign · Task overview"
+  chapters:
+    - { id: brief, label: "Brief" }
+    - { id: task-home, label: "Task home" }
+    - { id: sign-up, label: "Sign-up" }
+    - { id: next, label: "Result and limits" }
+assetRequest: "Future evidence: task-flow usability sessions and sign-up recovery."
 ---
-import Figure from '../../components/Figure.astro';
-import Gallery from '../../components/Gallery.astro';
-import Swatches from '../../components/Swatches.astro';
+import CaseChapter from '../../components/CaseChapter.astro';
+import CaseImage from '../../components/CaseImage.astro';
 
-## The problem
+<CaseChapter id="brief" label="01 / The brief" title="Getting started is part of the task.">
+  <div class="pc-reading">
+    <p>A task app has to earn the second visit. If opening it means sorting through categories, dates, and reminders before you can begin, the list becomes another thing to manage. My product goal was to help someone get to a task without first having to organize the whole day.</p>
+    <p>I designed for people who can find dense screens hard to use, including people with ADHD or dyslexia. I started with secondary research on cognitive load and decision fatigue, not interviews. My working assumption was that one clear first action and information in predictable places would help someone get oriented.</p>
+    <p><strong>Scope I set:</strong> work on the task overview and account setup, with reusable type, buttons, and feedback. I didn’t build a task engine or treat this as an accessibility audit.</p>
+  </div>
+</CaseChapter>
 
-I know how frustrating it is when an app doesn't account for the way you think or focus. When a screen is cluttered, even a simple task starts to feel like too much.
+<CaseChapter id="task-home" label="02 / The starting point" title="The whole list didn’t need to go first." tone="panel">
+  <div class="pc-reading">
+    <p>The starting screen gives dates, filters, and a long list equal space. I kept an overview but moved most of it down: one focus task gets the first action, with a short list underneath. The trade-off is that someone who wants to scan everything sees less up front. I still needed a way to make that wider view easy to find.</p>
+    <p>I chose Atkinson Hyperlegible for body text and Plus Jakarta Sans for headings. On the home screen, an orange Start button calls out the focus task. In sign-up, a filled blue button marks the next step and Back is outlined. The colors differ, but each screen gives one action more weight.</p>
+  </div>
+  <div class="pc-full pc-inset">
+    <CaseImage src="/images/clearspace/before-after.png" width={1041} height={839} label="Before and after · Task home" alt="The starting task list has multiple filters and rows. Clearspace opens with a greeting, a focus-task card, and a short list underneath." caption="The original screen starts with the list. Clearspace starts with a task and keeps the rest in view below it." />
+  </div>
+</CaseChapter>
 
-For people with ADHD, dyslexia or cognitive overload, dense layouts, unclear hierarchy and too many choices add stress. Passing a contrast checker doesn't fix that, so I wanted to design for how a screen feels to use, not just whether it meets the standard.
+<CaseChapter id="sign-up" label="03 / The sign-up redesign" title="From one long form to three questions.">
+  <div class="pc-reading">
+    <p>The original form put name, email, password, and extra fields on one screen. “Invalid email” told you what was wrong but not how to fix it. I kept the core account needs and gave them a step each: name, contact, and security. The prototype leaves date of birth, phone, referral, and consent out; what the service actually needs to collect and when would have to be resolved before launch.</p>
+    <p><strong>What changed:</strong> the new version takes more taps, but asks you to look at less at once. Step labels show what’s left, Back lets you revisit earlier steps, and the password step shows feedback before account creation.</p>
+  </div>
+  <div class="pc-full pc-grid sign-up">
+    <CaseImage src="/images/clearspace/form-before.png" width={672} height={1110} label="Before · One screen" alt="A single Create Account screen with name, email, password, date of birth, phone, referral and consent, followed by Submit." caption="The whole form is visible, but so is every decision." />
+    <div class="pc-after">
+      <h3>After · Three steps</h3>
+      <div class="pc-grid three">
+        <CaseImage src="/images/clearspace/form-after-step1.png" width={538} height={888} label="1 · Your name" alt="What should we call you? The first screen asks for a display name." caption="Start with one field." />
+        <CaseImage src="/images/clearspace/form-after-step2.png" width={538} height={888} label="2 · Contact" alt="How can we reach you? A labeled email field, a step indicator, and Back and Continue buttons." caption="Explain why the email is needed." />
+        <CaseImage src="/images/clearspace/form-after-step3.png" width={538} height={888} label="3 · Security" alt="Secure your account. The password screen shows a checkmark and Strong password feedback before Create account." caption="Show feedback before submitting." />
+      </div>
+    </div>
+  </div>
+  <div class="pc-full pc-grid two">
+    <CaseImage src="/images/clearspace/input-email-error.png" width={706} height={278} label="Error state" alt="The Email address field contains jordan@. A warning icon and message say Please include a full email address." caption="Keep the label and the input in view. Say what’s missing instead of relying on a red border." />
+    <CaseImage src="/images/clearspace/input-display-name.png" width={706} height={227} label="Focused field" alt="Display name stays above the field while Jordan Lee is typed in it." caption="A label that doesn’t disappear when you start typing." />
+  </div>
+</CaseChapter>
 
-## Research: what causes cognitive overload
-
-I started with secondary research on cognitive load, neurodivergence and decision fatigue. What I took from it:
-
-- Clutter, dense screens and inconsistent navigation make information harder to process.
-- Most products are still designed around an “average” user, and neurodivergent people often process information differently.
-- Clear hierarchy, simpler layouts and shorter sections reduce the load.
-- Constant choices, notifications and interruptions wear people down over time. That's decision fatigue.
-
-Sources: Earth Coaching, UXPA Magazine, “Cognitive Load Optimization in User Interface Design for Info Services”, and “Decision Fatigue in the Digital Era”.
-
-## Design principles
-
-1. **Keep it simple.** No features or visuals just because I could. One task at a time.
-2. **Add structure.** Things stay in the same place, so you never stop to figure out where you are or what's next.
-3. **Make it easy to read.** Spacing, hierarchy and type that don't tire you out.
-4. **Guide attention, don't compete for it.** One thing on the screen should be clearly first.
-
-Here's what that looks like on the main task screen. A standard task list shows everything at once. Clearspace opens on one focus task and a short list of what's next.
-
-<Figure
-  src="/images/clearspace/before-after.png"
-  width={1041}
-  height={839}
-  alt="Two Clearspace phone screens on a pale lavender background: a busy task list, and a calm screen that says “Good morning, Jordan.” with one focus task."
-  caption="Left: a typical task list, where everything competes. Right: Clearspace leads with one focus task."
-/>
-
-## Design decisions
-
-### Typography
-
-Type ended up mattering more than I expected. Some fonts I tried got tiring after a few paragraphs, so I chose for open shapes and lots of space.
-
-<Gallery>
-  <Figure src="/images/clearspace/body-font.png" width={650} height={156} alt="Spec: body font, Atkinson Hyperlegible." />
-  <Figure src="/images/clearspace/heading-font.png" width={566} height={134} alt="Spec: heading font, Plus Jakarta Sans." />
-  <Figure src="/images/clearspace/line-height.png" width={426} height={142} alt="Spec: line height (body), 1.7×." />
-  <Figure src="/images/clearspace/line-length.png" width={512} height={150} alt="Spec: line length, 55–75 characters." />
-  <Figure src="/images/clearspace/letter-spacing.png" width={524} height={130} alt="Spec: letter spacing, +0.01–0.04em." />
-</Gallery>
-
-- **Body, Atkinson Hyperlegible:** built by the Braille Institute so similar letters (like I, l and 1) don't get mixed up. It stayed easy to read in the longer text.
-- **Headings, Plus Jakarta Sans:** clean, and light enough that headings add structure without shouting.
-- **Line length, 55–75 characters:** longer lines were harder to keep my place in.
-- **Line height, 1.7× for body:** more room between lines, so paragraphs don't look like a block.
-- **Letter spacing, +0.01–0.04em:** a little extra so letters don't run together.
-
-### Colour
-
-I wanted the palette to be calm without being washed out. Nothing neon, and only one colour (blue) means “do this”.
-
-<Swatches
-  label="Clearspace palette"
-  colours={[
-    { name: 'Background', hex: '#EDF1F7' },
-    { name: 'Text primary', hex: '#1A2B3C' },
-    { name: 'Text secondary', hex: '#3D5468' },
-    { name: 'Blue', hex: '#0074A5' },
-    { name: 'Sage', hex: '#0B764D' },
-    { name: 'Amber', hex: '#BE7C1C' },
-    { name: 'Border', hex: '#D3DCE8' },
-  ]}
-/>
-
-- **Background #EDF1F7:** off-white, because pure white got harsh after a while.
-- **Text #1A2B3C and #3D5468:** a dark navy instead of black for main text, and a lighter one for labels and hints.
-- **Blue #0074A5:** buttons and main actions only.
-- **Sage #0B764D:** success and confirmation. Calmer than a bright green.
-- **Amber #BE7C1C:** “check this”. It gets noticed without the panic of red.
-- **Border #D3DCE8:** light enough to separate things without adding lines everywhere.
-
-### Components
-
-Buttons say exactly what they do. There's one main action per screen, and anything you can't undo is labelled plainly.
-
-<Gallery>
-  <Figure src="/images/clearspace/button-save-continue.png" width={561} height={183} alt="A blue button reading “Save and continue”." caption="The main action stands out." />
-  <Figure src="/images/clearspace/button-delete.png" width={454} height={152} alt="A red button reading “Delete account”." caption="Destructive actions are clearly labelled." />
-  <Figure src="/images/clearspace/button-remove.png" width={512} height={147} alt="A red button reading “Remove from account”." caption="Labels say exactly what will happen." />
-</Gallery>
-
-Labels sit above the field and stay there while you type, so you never lose track of what a field was asking. Progress bars say which step you're on and how many are left.
-
-<Gallery>
-  <Figure
-    src="/images/clearspace/input-display-name.png"
-    width={706}
-    height={227}
-    alt="A Display name field with the hint “This is shown to other members”, filled in with Jordan Lee and a visible focus outline."
-    caption="Labels and hints stay visible while you type."
-  />
-  <Figure
-    src="/images/clearspace/input-email-error.png"
-    width={706}
-    height={278}
-    alt="An Email address field with the hint “Used for sign-in only, never shared”, containing “jordan@” with a red border, a warning icon and the error “Please include a full email address”."
-    caption="Errors use an icon and words, not just red."
-  />
-  <Figure
-    src="/images/clearspace/progress-step2.png"
-    width={790}
-    height={108}
-    alt="A progress bar labelled “Step 2 of 3 — Contact info”, 66% full."
-    caption="Progress shows where you are and what's left."
-  />
-  <Figure
-    src="/images/clearspace/progress-complete.png"
-    width={677}
-    height={92}
-    alt="A full green progress bar labelled “Step 3 of 3 — All done”, 100%."
-    caption="Done."
-  />
-</Gallery>
-
-Messages never rely on colour alone. Each one says what happened and what to do next.
-
-<Gallery>
-  <Figure
-    src="/images/clearspace/alert-autosave.png"
-    width={522}
-    height={92}
-    alt="A light blue info alert: “Auto-save is on. Your work saves every 30 seconds.”"
-    caption="Feedback explains what happened…"
-  />
-  <Figure
-    src="/images/clearspace/alert-error.png"
-    width={530}
-    height={108}
-    alt="A light red error alert: “Could not save. Check your connection and try again.”"
-    caption="…and what to do next."
-  />
-</Gallery>
-
-## Testing the system: redesigning a sign-up form
-
-To see whether the system held up on something real, I took a standard create-account form and redesigned it. It asks for exactly the same information. Only the experience changes.
-
-<Figure
-  src="/images/clearspace/form-before.png"
-  width={672}
-  height={1110}
-  alt="Before: a single “Create Account” screen with many fields stacked together, red error text and one Submit button."
-  caption="Before: everything on one screen."
-/>
-
-What wasn't working before:
-
-1. Pure white background with very strong contrast, which is uncomfortable for some people to read on.
-2. Vague labels, so you stop to work out what each field wants.
-3. Every field at once, with no clear place to start.
-4. Errors shown only in red, which doesn't work for people with colour vision differences, and nothing says how to fix them.
-5. Tiny consent text at the very end, easy to skip.
-
-<Gallery>
-  <Figure
-    src="/images/clearspace/form-after-step1.png"
-    width={538}
-    height={888}
-    alt="After, step 1: “What should we call you?” with a single Display name field, helper text and a Continue button."
-    caption="Step 1: your name."
-  />
-  <Figure
-    src="/images/clearspace/form-after-step2.png"
-    width={538}
-    height={888}
-    alt="After, step 2: “How can we reach you?” with an email field, helper text, and Back and Continue buttons."
-    caption="Step 2: your email."
-  />
-  <Figure
-    src="/images/clearspace/form-after-step3.png"
-    width={538}
-    height={888}
-    alt="After, step 3: “Secure your account” with a password field, a “Strong password” confirmation, and Back and Create account buttons."
-    caption="Step 3: your password."
-  />
-</Gallery>
-
-The new version splits it into three steps with one question each, written the way you'd ask a person (“What should we call you?”). Each step has helper text and a progress bar, and the password field tells you it's strong enough before you hit the button.
-
-## Takeaways
-
-- **Accessible isn't the same as compliant.** The old form would pass a contrast check and still be stressful to fill in.
-- **Constraints made it calmer.** One blue for actions, one question per step and one focus task did more than any single visual choice.
-- **Type is part of accessibility.** Line length, spacing and letterforms changed how tiring the screens felt more than I expected.
-
-**Next, I'd** design the full task flow (adding, finishing and rescheduling a task) and test it with people who have ADHD or dyslexia, comparing time and stress against a standard task app.
+<CaseChapter id="next" label="04 / Result and limits" title="I’d test what happens when you get interrupted." tone="panel">
+  <div class="pc-reading">
+    <p>The final concept connects a focused home screen, a guided sign-up, and a set of reusable components. The screens show the differences in hierarchy and guidance. They don’t tell me whether people sign up faster or find the app less tiring.</p>
+    <p>I’d ask people who find dense task apps hard to use to add a task, leave halfway through, come back, and reschedule it. For sign-up, I’d compare the single form with the three-step version and watch whether people know where they are and can recover from an invalid email without help.</p>
+  </div>
+</CaseChapter>

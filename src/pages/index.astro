@@ -5,11 +5,18 @@ import WorkCard from '../components/WorkCard.astro';
 import HeroPattern from '../components/HeroPattern.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter(({ data }) => data.slug !== 'kidcash');
+const additional = projects.filter(({ data }) => data.slug === 'kidcash');
+const entryPoints = [
+  { role: 'UX/UI', name: 'Arrival to Approval', href: '/work/arrival-to-approval/' },
+  { role: 'Brand & marketing', name: 'Greyhound', href: '/work/greyhound/' },
+  { role: 'Graphic design', name: 'Noise', href: '/work/noise/' },
+];
 ---
 <BaseLayout
   title="zeniarangwalaa.com"
-  ogTitle="Zenia Rangwala, UX Designer"
-  description="Zenia Rangwala is a UX designer doing an MFA at SCAD. I've been the user nobody designed for. Now I design for them."
+  ogTitle="Zenia Rangwala | Product, Brand & Graphic Design"
+  description="Zenia Rangwala is a designer and SCAD MFA student working across UX/UI, brand identity, and editorial design. Explore four case studies."
 >
   <section class="hero wrap" aria-labelledby="hero-title">
     {/* Line 1 starts faint and blurred (overlooked), then sharpens (seen). The text is
@@ -18,7 +25,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <span class="hero-line hero-line-1">I've been the user nobody designed for.</span>
       <span class="hero-line hero-line-2">Now I design for <span class="nowrap"><span class="hero-mark">them</span>.</span></span>
     </h1>
-    <p class="hero-meta">UX Designer · Digital storyteller · AI enthusiast</p>
+    <p class="hero-meta">I'm Zenia Rangwala. I design digital products, brand identities, and things you can hold in your hands.</p>
     <p class="hero-cta"><a href="#work">Explore my work <span aria-hidden="true">↓</span></a></p>
 
     <HeroPattern />
@@ -26,11 +33,54 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   <section id="work" class="section wrap" aria-labelledby="work-heading" tabindex="-1">
     <div class="section-head">
-      <h2 id="work-heading">Projects</h2>
-      <p class="label">{String(projects.length).padStart(2, '0')}</p>
+      <h2 id="work-heading">Selected work</h2>
+      <p class="label">{String(featured.length).padStart(2, '0')} projects</p>
     </div>
-    <ol class="work-grid">
-      {projects.map((project, i) => <WorkCard project={project} eager={i === 0} />)}
+    <nav class="work-entry" aria-label="Start by discipline">
+      {entryPoints.map(({ role, name, href }) => (
+        <a href={href}><span>{role}</span><b>{name}</b><span aria-hidden="true">↗</span></a>
+      ))}
+    </nav>
+    <ol class="work-grid work-grid-featured">
+      {featured.map((project, i) => <WorkCard project={project} eager={i < 2} />)}
     </ol>
+    {additional.length > 0 && (
+      <section class="work-more" aria-labelledby="more-work-heading">
+        <h3 id="more-work-heading">Earlier work</h3>
+        <ul>
+          {additional.map(({ data }) => (
+            <li><a href={`/work/${data.slug}/`}><b>{data.name}</b> <span>{data.title}</span><span class="more-arrow" aria-hidden="true"> →</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
   </section>
 </BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(2.2rem, 9.5vh, 6.5rem) clamp(1.65rem, 5vh, 3.25rem); }
+  .hero-meta { max-width: 46ch; margin-top: clamp(.9rem, 3vw, 1.6rem); }
+  .hero .hero-meta, .hero .hero-cta { animation: none; }
+  #work { padding-top: clamp(1.35rem, 3.8vw, 2.8rem); }
+  .section-head { margin-bottom: .95rem; }
+  .work-entry { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+  .work-entry a { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) auto; gap: .12rem .45rem; align-items: baseline; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .62rem .75rem; background: var(--surface); color: var(--text); text-decoration: none; line-height: 1.3; overflow-wrap: anywhere; }
+  .work-entry a:hover { border-color: var(--accent); background: var(--tint); }
+  .work-entry a span:first-child { grid-column: 1; color: var(--muted); font-size: calc(.78rem * var(--scale)); }
+  .work-entry b { grid-column: 1; grid-row: 2; font-size: calc(.91rem * var(--scale)); }
+  .work-entry a span:last-child { grid-column: 2; grid-row: 2; color: var(--accent); }
+  .work-grid-featured > :global(li:first-child) { grid-column: auto; }
+  .work-grid-featured > :global(li:first-child .card-media) { aspect-ratio: 16 / 10; }
+  .work-more { margin-top: clamp(2rem, 5vw, 3.8rem); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .work-more h3 { font-size: calc(1.1rem * var(--scale)); margin-bottom: .35rem; }
+  .work-more ul { list-style: none; padding: 0; }
+  .work-more a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; padding: .5rem 0; min-height: 44px; }
+  .work-more a span:not(.more-arrow) { color: var(--muted); }
+  @media (max-width: 44rem) {
+    .hero { padding-block: clamp(2.35rem, 7vh, 3.35rem) 1.55rem; }
+    .work-entry { grid-template-columns: minmax(0,1fr); gap: .35rem; }
+    .work-entry a { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr) auto; align-items: center; min-height: 44px; }
+    .work-entry b { grid-column: 2; grid-row: 1; }
+    .work-entry a span:last-child { grid-column: 3; grid-row: 1; }
+  }
+</style>
